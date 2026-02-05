@@ -171,7 +171,21 @@ ul {
     background: var(--bg-warm-white);
     position: relative;
     overflow: hidden;
-    padding: 100px 0 60px;
+    padding: 40px 0 60px; /* Reduced top padding from 100px */
+}
+
+.btn-white-outline {
+    border: 2px solid var(--white);
+    color: var(--white);
+    background: transparent;
+    margin-left: 10px;
+}
+
+.btn-white-outline:hover {
+    background: var(--white);
+    color: var(--primary-purple);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
 
 .hero-background {
@@ -497,29 +511,42 @@ footer p {
     color: rgba(255,255,255,0.6);
 }
 
-/* Mobile Sticky Action */
-.mobile-sticky-actions {
-    display: none;
+/* Floating Widgets */
+.floating-widgets {
     position: fixed;
-    bottom: 20px;
-    left: 20px;
-    right: 20px;
+    bottom: 30px;
+    right: 30px;
     z-index: 999;
-    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
-.mobile-action-btn {
-    flex: 1;
-    text-align: center;
-    padding: 15px;
-    border-radius: 50px;
-    font-weight: 600;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-
-.btn-whatsapp {
-    background: #25D366;
+.widget-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: white;
+    font-size: 1.8rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.widget-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.call-widget {
+    background: var(--primary-purple);
+}
+
+.whatsapp-widget {
+    background: #25D366;
 }
 
 /* Responsive */
@@ -584,12 +611,77 @@ footer p {
         grid-template-columns: 1fr;
     }
     
-    .mobile-sticky-actions {
+    /* .mobile-sticky-actions {
         display: flex;
-    }
+    } */
     
-    /* Add padding bottom to body for sticky buttons */
-    body {
-        padding-bottom: 80px;
-    }
+    /* Modify body padding if needed, but for floating widgets it's not strictly necessary to reserve space, 
+       though good to keep content from being hidden */
+    /* body {
+        padding-bottom: 80px; 
+    } */
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--white);
+    width: 90%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--bg-light-grey);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    z-index: 1;
+}
+
+.modal-close:hover {
+    background: #FFB5A7;
+    color: white;
 }

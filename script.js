@@ -39,4 +39,34 @@ document.addEventListener('DOMContentLoaded', () => {
         section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
         observer.observe(section);
     });
+
+
+    // Inquiry Modal Logic
+    const modal = document.getElementById('inquiryModal');
+    const modalCloseBtn = document.getElementById('modalClose');
+    const enrollBtns = document.querySelectorAll('.enroll-btn');
+
+    if (modal) {
+        // Open modal
+        enrollBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.classList.add('active');
+            });
+        });
+
+        // Close modal
+        if (modalCloseBtn) {
+            modalCloseBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+        }
+
+        // Close on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    }
 });

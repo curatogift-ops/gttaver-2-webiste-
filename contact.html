@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | Near Me Tuition Centre</title>
+    <title>Contact Us | NextGen-Coaching Centre</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="index.html" class="logo">Near Me Tuition</a>
+            <a href="index.html" class="logo">NextGen-Coaching</a>
             <div class="mobile-menu-btn" id="mobileMenuBtn">
                 <i class="fas fa-bars"></i>
             </div>
@@ -26,7 +26,7 @@
                 <a href="index.html">Home</a>
                 <a href="courses.html">Courses</a>
                 <a href="contact.html" class="active">Contact</a>
-                <a href="contact.html" class="btn btn-primary" style="padding: 8px 20px; color: white;">Enroll Now</a>
+                <a href="#" class="btn btn-primary enroll-btn" style="padding: 8px 20px; color: white;">Enroll Now</a>
             </div>
         </div>
     </nav>
@@ -35,7 +35,7 @@
     <section class="contact-hero">
         <div class="container">
             <div class="text-center" style="margin-bottom: 50px;">
-                <h1>Contact Near Me Tuition Centre</h1>
+                <h1>Contact NextGen-Coaching Centre</h1>
                 <p>We welcome parents and students to visit the centre and discuss learning goals.</p>
             </div>
 
@@ -67,6 +67,13 @@
                         <h4>Email</h4>
                         <p><a href="mailto:nearmetuition@gmail.com" style="color: var(--text-secondary);">nearmetuition@gmail.com</a></p>
                     </div>
+
+                    <div class="info-item">
+                        <span style="font-size: 1.5rem; color: var(--accent-peach); display: block; margin-bottom: 10px;">
+                            <i class="fas fa-clock"></i>
+                        </span>
+                        <h4>Timings</h4>
+                        <p>Monday - Saturday<br>3:00 PM - 7:00 PM</p>
                 </div>
 
                 <!-- Right Column: Form -->
@@ -115,20 +122,47 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <h3 style="color: white;">Near Me Tuition Centre</h3>
+            <h3 style="color: white;">NextGen-Coaching Centre</h3>
             <p>Quality education • Personal attention • Strong foundations</p>
-            <p style="margin-top: 20px; font-size: 0.9rem;">&copy; 2024 Near Me Tuition Centre. All rights reserved.</p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">&copy; 2024 NextGen-Coaching Centre. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Mobile Sticky Actions -->
-    <div class="mobile-sticky-actions">
-        <a href="tel:7827492758" class="btn btn-primary mobile-action-btn">
-            <i class="fas fa-phone-alt"></i> Call
+    <!-- Floating Widgets -->
+    <div class="floating-widgets">
+        <a href="tel:7827492758" class="widget-btn call-widget">
+            <i class="fas fa-phone-alt"></i>
         </a>
-        <a href="https://wa.me/917827492758" class="btn btn-whatsapp mobile-action-btn">
-            <i class="fab fa-whatsapp"></i> Chat
+        <a href="https://wa.me/917827492758" class="widget-btn whatsapp-widget">
+            <i class="fab fa-whatsapp"></i>
         </a>
+    </div>
+
+    <!-- Inquiry Modal -->
+    <div class="modal-overlay" id="inquiryModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3 style="color: var(--primary-purple); margin-bottom: 25px;">Send an Inquiry</h3>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="modal-name">Name</label>
+                    <input type="text" id="modal-name" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="modal-phone">Phone Number</label>
+                    <input type="tel" id="modal-phone" class="form-control" placeholder="Your Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <label for="modal-class">Class / Grade</label>
+                    <input type="text" id="modal-class" class="form-control" placeholder="e.g. Class 5">
+                </div>
+                <div class="form-group">
+                    <label for="modal-message">Message</label>
+                    <textarea id="modal-message" class="form-control" rows="3" placeholder="How can we help you?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+            </form>
+        </div>
     </div>
 
     <script src="script.js"></script>
